@@ -897,6 +897,15 @@ function LicencasPage() {
                       />
                     </label>
                   ))}
+                  <div
+                    className={cn(
+                      "text-xs [&_label]:gap-2 [&_label]:text-xs [&_span]:truncate",
+                      l.status !== "ativa" ? "opacity-50" : "text-foreground/85",
+                    )}
+                    title={l.status !== "ativa" ? "Disponível apenas em licença ativa" : "Ligar/desligar MR Acesso Remoto"}
+                  >
+                    <RemoteAccessSwitch licencaId={l.id} disabled={l.status !== "ativa"} />
+                  </div>
                   <span className="text-[10px] leading-tight text-muted-foreground">
                     O cliente vê a mudança na próxima vez que abrir a extensão, ou em até 15 minutos se ela já estiver aberta.
                   </span>
